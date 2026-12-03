@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Azure + Claude spend 2026 · EvictSure, Billing, FCL, Bankruptcy</title>
+<title>Azure + Claude (individual · Puru) spend 2026 · EvictSure, Billing, FCL, Bankruptcy</title>
 <style>
 .viz-root{
   color-scheme:light;
@@ -87,9 +87,9 @@ input[type=search]{min-width:220px}
 <div class="wrap">
   <header>
     <div>
-      <h1>What we pay: Azure + Claude, 2026</h1>
+      <h1>What we pay: Azure + Claude (individual · Puru), 2026</h1>
       <p class="sub">EvictSure, Billing, FCL and Bankruptcy (Xocket). Prod and UAT. 1 Jan – 3 Dec 2026, in USD.<br>
-      Azure figures come straight from Azure Cost Management (actual cost, every resource). Claude figures come from Anthropic's receipts.</p>
+      Azure figures come straight from Azure Cost Management (actual cost, every resource). Claude is Puru's individual plan; its figures come from Anthropic's receipts.</p>
     </div>
     <div class="seg" role="group" aria-label="Theme">
       <button data-theme-set="light" aria-pressed="false">Light</button>
@@ -143,8 +143,8 @@ input[type=search]{min-width:220px}
   </section>
 
   <section class="card">
-    <h2>Claude (Anthropic)</h2>
-    <p class="sub">Individual Claude plan used for TIU work: Pro from 15 Jan, Max 5x from 3 Mar. Amounts include 8% US sales tax. Invoice and receipt PDFs for every charge are attached to the email.</p>
+    <h2>Claude (individual · Puru Ranjan)</h2>
+    <p class="sub">Puru's individual Claude plan (not a company account), used for TIU work: Pro from 15 Jan, Max 5x from 3 Mar. Amounts include 8% US sales tax. Invoice and receipt PDFs for every charge are attached to the email.</p>
     <svg class="chart" id="claudeChart" role="img" aria-label="Claude spend by month" style="margin-top:12px"></svg>
     <div class="scroll short"><table id="claudeTable"></table></div>
   </section>
@@ -208,11 +208,11 @@ const claudeTotal = sum(D.claude_months);
 // tiles
 const nov = sum(Object.values(D.by_env).map(a=>a[10]));
 $('#tiles').innerHTML = [
-  ['Total paid (Azure + Claude)', usd(azTotal+claudeTotal), '1 Jan – 3 Dec 2026', true],
+  ['Total paid (Azure + Claude individual · Puru)', usd(azTotal+claudeTotal), '1 Jan – 3 Dec 2026', true],
   ['Azure: Prod', usd(azByEnv('Prod')), 'EvictSure-Prod subscription (from Feb)'],
   ['Azure: UAT', usd(azByEnv('UAT')), 'Our resource groups in Pay-As-You-Go'],
   ['Azure DevOps', usd(azByEnv('Shared')), 'EvictSure org user licences'],
-  ['Claude', usd(claudeTotal), 'Pro, then Max 5x from March'],
+  ['Claude (individual · Puru)', usd(claudeTotal), 'Pro, then Max 5x from March'],
   ['Azure, last full month', usd(nov), 'November 2026, Prod + UAT'],
 ].map(([k,v,n,h])=>`<div class="tile${h?' hero':''}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
 
@@ -259,7 +259,7 @@ function drawMonth(env){
   // month table
   const cols = env==='All' ? ['Prod','UAT','Shared'] : [env];
   const names={Prod:'Azure Prod',UAT:'Azure UAT',Shared:'Azure DevOps'};
-  let h='<tr><th>Month</th>'+cols.map(c=>`<th>${names[c]}</th>`).join('')+'<th>Azure total</th>'+(env==='All'?'<th>Claude</th><th>All in</th>':'')+'</tr>';
+  let h='<tr><th>Month</th>'+cols.map(c=>`<th>${names[c]}</th>`).join('')+'<th>Azure total</th>'+(env==='All'?'<th>Claude (individual · Puru)</th><th>All in</th>':'')+'</tr>';
   const ct=cols.map(()=>0); let at=0, cl=0;
   MON.forEach((mn,i)=>{const vs=cols.map(c=>(D.by_env[c]||[])[i]||0); const a=sum(vs); vs.forEach((v,j)=>ct[j]+=v); at+=a; cl+=D.claude_months[i];
     h+=`<tr><td>${mn} 2026${i===11?' (1–3 Dec)':''}</td>`+vs.map(v=>`<td>${usd(v)}</td>`).join('')+`<td>${usd(a)}</td>`+(env==='All'?`<td>${usd(D.claude_months[i])}</td><td><b>${usd(a+D.claude_months[i])}</b></td>`:'')+'</tr>';});
